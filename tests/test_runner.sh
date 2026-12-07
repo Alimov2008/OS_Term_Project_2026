@@ -201,7 +201,14 @@ result 12
 kill $NEW_SERVER_PID 2> /dev/null
 kill $SERVER_PID 2> /dev/null
 kill $WORKER_PID 2> /dev/null
+wait $NEW_SERVER_PID 2> /dev/null
 rm -rf $LOGS
+
+if bash tests/test_row13.sh; then
+    PASS=$((PASS+1))
+else
+    FAIL=$((FAIL+1))
+fi
 
 echo "passed: $PASS failed: $FAIL"
 [ $FAIL -eq 0 ]
