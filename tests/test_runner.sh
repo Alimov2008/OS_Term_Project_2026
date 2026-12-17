@@ -406,6 +406,9 @@ result 12 "Worker termination and server restart" "$((1-ok))"
 echo
 echo "Running crash recovery tests..."
 
+stop_worker
+stop_server
+
 if bash tests/test_row13.sh; then
     PASS=$((PASS + 1))
 else

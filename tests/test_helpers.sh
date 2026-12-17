@@ -8,7 +8,7 @@ cd "$ROOT_DIR" || exit 1
 
 PORT="${PORT:-5000}"
 HOST="${HOST:-127.0.0.1}"
-C="./client"
+CLIENT="./client"
 
 SERVER_PID=""
 WORKER_PID=""
@@ -19,7 +19,7 @@ LOGS=""
 # --------------------------------------------------
 
 client() {
-    "$C" "$HOST" "$PORT" "$@"
+    "$CLIENT" "$HOST" "$PORT" "$@"
 }
 
 submit_job() {

@@ -237,12 +237,13 @@ static void spawn_job(const char *job_id, int timeout, const char *cmd) {
     task->output_cap = 0;
     task->finished = 0;
 
-    pthread_create(&task->thread, NULL, task_runner_thread, task);
-    pthread_mutex_unlock(&g_tasks_lock);
-
+    
     char started_msg[128];
     snprintf(started_msg, sizeof(started_msg), "JOB_STARTED %s\n", job_id);
     send_all(g_server_fd, started_msg, strlen(started_msg));
+
+    pthread_create(&task->thread, NULL, task_runner_thread, task);
+    pthread_mutex_unlock(&g_tasks_lock);
 }
 
 static void cancel_running_job(const char *job_id) {

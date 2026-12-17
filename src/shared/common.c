@@ -42,9 +42,6 @@ int create_listening_socket(int port) {
         close(sockfd);
         return -1;
     }
-#ifdef SO_REUSEPORT
-    setsockopt(sockfd, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt));
-#endif
 
     struct sockaddr_in addr;
     memset(&addr, 0, sizeof(addr));

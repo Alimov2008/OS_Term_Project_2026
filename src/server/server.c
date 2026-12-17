@@ -201,7 +201,7 @@ static void *worker_handler(void *arg) {
             if (sscanf(line + 12, "%31s", job_id) == 1) {
                 pthread_mutex_lock(&g_jm.lock);
                 Job *job = find_job_unlocked(job_id);
-                if (job) {
+                if (job && job->state == JOB_QUEUED) {
                     set_state_locked(job_id, "RUNNING");
                 }
                 pthread_mutex_unlock(&g_jm.lock);

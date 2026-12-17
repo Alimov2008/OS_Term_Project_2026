@@ -110,7 +110,7 @@ kill -KILL "$SERVER_PID" 2>/dev/null || true
 wait "$SERVER_PID" 2>/dev/null || true
 SERVER_PID=""
 
- Stop old worker after the server crash.
+# Stop old worker after the server crash.
 
 stop_worker
 
