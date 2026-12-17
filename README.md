@@ -1,6 +1,6 @@
 # Remote Job Execution System
 
-SOC 3010 Operating Systems, Term Project 2026, **Team 12**
+SOC 3010 Operating Systems, Term Project 2026, **Team 8**
 
 A client submits shell commands to a server. The server queues them and hands them to workers, which run them and send back the result.
 
@@ -12,7 +12,7 @@ client  --TCP-->  server  <--TCP--  worker(s)
 
 ## Team
 
-**Team 12.** **Team leader:** Alimov Muhammadali 
+**Team 8.** **Team leader:** Alimov Muhammadali 
 
 | Component | Owner | Student ID |
 |---|---|---|
@@ -55,9 +55,9 @@ Run each program in its own terminal, from the project root.
 ./worker 127.0.0.1 5000 1
 
 # Terminal 3
-./client 127.0.0.1 5000 submit "echo hello" 10    # prints T12-1
-./client 127.0.0.1 5000 status T12-1              # T12-1 DONE 0
-./client 127.0.0.1 5000 fetch T12-1               # hello
+./client 127.0.0.1 5000 submit "echo hello" 10    # prints T8-1
+./client 127.0.0.1 5000 status T8-1              # T8-1 DONE 0
+./client 127.0.0.1 5000 fetch T8-1               # hello
 ```
 
 ## Programs
@@ -97,13 +97,13 @@ Quote the command so it reaches the client as one argument.
 
 | Status line | Meaning |
 |---|---|
-| `T12-1 QUEUED` | Waiting for a free worker slot |
-| `T12-1 RUNNING` | Running on a worker |
-| `T12-1 DONE <code>` | Finished with this exit code |
-| `T12-1 KILLED TIMEOUT` | Ran longer than its timeout |
-| `T12-1 KILLED SIGNAL <n>` | Ended by signal `n` (9 if its worker was stopped) |
-| `T12-1 CANCELLED` | Cancelled by a client |
-| `T12-1 UNKNOWN` | No job has this ID |
+| `T8-1 QUEUED` | Waiting for a free worker slot |
+| `T8-1 RUNNING` | Running on a worker |
+| `T8-1 DONE <code>` | Finished with this exit code |
+| `T8-1 KILLED TIMEOUT` | Ran longer than its timeout |
+| `T8-1 KILLED SIGNAL <n>` | Ended by signal `n` (9 if its worker was stopped) |
+| `T8-1 CANCELLED` | Cancelled by a client |
+| `T8-1 UNKNOWN` | No job has this ID |
 
 ### Client exit codes
 

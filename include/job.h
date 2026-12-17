@@ -6,7 +6,7 @@
 
 #define MAX_JOB_ID_LEN 32
 #define MAX_OUTPUT_SIZE (1024 * 1024)
-#define TEAM_PREFIX "T12"
+#define TEAM_PREFIX "T8"
 
 typedef enum {
     JOB_UNKNOWN = 0,

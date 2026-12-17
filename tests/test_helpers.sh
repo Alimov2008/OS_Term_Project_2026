@@ -29,7 +29,7 @@ submit_job() {
 
     output=$(printf '%s\n' "$output" | head -n 1)
 
-    if [[ ! "$output" =~ ^T12-[0-9]+$ ]]; then
+    if [[ ! "$output" =~ ^T8-[0-9]+$ ]]; then
         echo "Invalid job ID returned: $output" >&2
         return 1
     fi
@@ -230,7 +230,7 @@ assert_equal() {
 }
 
 assert_job_id() {
-    [[ "$1" =~ ^T12-[0-9]+$ ]]
+    [[ "$1" =~ ^T8-[0-9]+$ ]]
 }
 
 count_fd() {
