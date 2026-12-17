@@ -18,8 +18,11 @@ worker: $(WORKER_SRCS)
 client: $(CLIENT_SRCS)
 	$(CC) $(CFLAGS) -o $@ $(CLIENT_SRCS)
 
+test: all
+	bash tests/test_runner.sh
+
 clean:
 	rm -f server worker client jobs.log
 	rm -rf out
 
-.PHONY: all clean
+.PHONY: all clean test
